@@ -2,9 +2,9 @@
 AI chat bot for a mobile shop, built with python and Gemini API.
 ## Features
 - Answers from shop info in 'shop.txt'
-- Remember the conversation
+- Remembers the conversation
 - Retries when the server fails
-- saves chat to'chat_log.txt'
+- saves chat to 'chat_log.txt'
 ## How to run
 1. Install: 'python -m pip install google-genai'
 2. Set your API Key: 'setx
