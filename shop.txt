@@ -1,0 +1,4 @@
+Shop name: Afaq Mobile Shop
+Charger price: 900 rupees
+Handfree price: 500 rupees
+Timing: 10 AM to 9PM
