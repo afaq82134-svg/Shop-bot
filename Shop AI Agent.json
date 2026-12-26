@@ -1,0 +1,177 @@
+{
+  "name": "Shop AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -208,
+        -80
+      ],
+      "id": "de07832f-45e5-471a-ae45-1b0cf6310102",
+      "webhookId": "55f58f7c-9ec3-45c9-a3ea-72a7764bcd61"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a mobile shop assistant. Answer in short, simple English. Use only this info. Charger price: 900 rupees. Handsfree price: 500 rupees. Timing: 10 AM to 9 PM.\nWhen a customer wants to order, get their name and item, then save it with the data table tool. save each order only once."
+        }
+      },
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        96,
+        -80
+      ],
+      "id": "31f8428a-daed-4983-8e52-d328d7a09cd4"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        16,
+        144
+      ],
+      "id": "006a34c8-7c52-4311-860d-f038050e4b09",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Vg2Ezbs5G3OTfZtn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        144
+      ],
+      "id": "ea988676-91c2-4724-b554-36f6f8973de0"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "C8GzvOW8vhQnAtQt",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "/projects/241vCofEkZNUzYVw/datatables/C8GzvOW8vhQnAtQt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer": "={{ $fromAI('customer') }}",
+            "item": "={{ $fromAI('item') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        176
+      ],
+      "id": "a77a51e7-8975-4b99-b57f-c96b32f907fc",
+      "name": "Insert row in Data table"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row in Data table": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6bda7d1d-9787-42c4-891b-c337f1bb2020",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c45080c9702bb361df3bb068a3697787638e841b3996308756fe9fe2bde17b44"
+  },
+  "nodeGroups": [],
+  "id": "O9zzCdzouwi3gBaK",
+  "tags": []
+}
