@@ -15,4 +15,7 @@ AI chat bot for a mobile shop, built with python and Gemini API.
 ## n8n AI Agent
 - Gemini chat agent with memory
 - Saves customer orders to a data table
-- To use: import the '.json' file into n8n, add your own Gemini key, create an 'orders' table ('customer' 'item') and select it in the tool
+- Reads live prices from a products table (item, price)
+- To use: import the .json file into n8n and add your own Gemini key
+- Create an orders table (customer, item) and a products table (item, price)
+- Select each table in its matching tool
