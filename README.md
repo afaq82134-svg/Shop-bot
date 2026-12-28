@@ -19,3 +19,4 @@ AI chat bot for a mobile shop, built with python and Gemini API.
 - To use: import the .json file into n8n and add your own Gemini key
 - Create an orders table (customer, item) and a products table (item, price)
 - Select each table in its matching tool
+- Saves order to Google Sheets
