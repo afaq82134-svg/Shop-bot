@@ -14,9 +14,13 @@ AI chat bot for a mobile shop, built with python and Gemini API.
 4. Type 'exit' to quit
 ## n8n AI Agent
 - Gemini chat agent with memory
-- Saves customer orders to a data table
-- Reads live prices from a products table (item, price)
-- To use: import the .json file into n8n and add your own Gemini key
-- Create an orders table (customer, item) and a products table (item, price)
-- Select each table in its matching tool
-- Saves order to Google Sheets
+- Reads live prices from a products table
+- Asks for the customer's name if it is missing
+- Confirms every order before saving it
+- Saves confirmed orders to Google Sheets
+## n8n setup
+1. Import the .json file into n8n
+2. Add your own Gemini key
+3. Create a products table (item, price) and select it in the products tool
+4. Connect your Google account
+5. Create a Google Sheet with customer and item columns and select it in the Sheets tool
