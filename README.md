@@ -26,3 +26,6 @@ AI chat bot for a mobile shop, built with python and Gemini API.
 4. Connect your Google account
 5. Create a Google Sheet with customer and item columns and select it
 6. In the Gmail tool, replace owner@example.com with your email
+## Hire me
+- I build AI chatbots with n8n:
+- http://www.fiverr.com/s/lr79pvQ
